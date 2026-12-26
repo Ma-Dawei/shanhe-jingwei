@@ -1,0 +1,16 @@
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# 临时与备份
+*.tmp
+*.bak
+*~
+node_modules/
+
+# 本地服务器日志
+*.log

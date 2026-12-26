@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>山河经纬 · 卷一 大唐 · 玉牒序 — 历史时空图谱</title>
+  <meta name="description" content="山河经纬 · 历史时空图谱，以经纬二轴贯通时间与疆域。卷一·大唐·玉牒序：二十一帝，国祚二百八十九年，以国祚带与玉牒序并重，呈现盛衰升降之编年。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="scroll-frame" class="scroll-frame">
+    <!-- 卷首题栏 -->
+    <header id="top-bar" class="top-bar">
+      <div class="brand">
+        <span class="seal seal-square" aria-hidden="true">史</span>
+        <div class="brand-titles">
+          <div class="brand-main">
+            <h1>山河经纬</h1>
+            <span class="brand-volume">卷一 · 大唐 · 玉牒序</span>
+          </div>
+          <div class="brand-sub" id="brand-sub">公元六一八 — 九〇七 · 二十一帝 · 国祚二百八十九年</div>
+        </div>
+      </div>
+
+      <nav class="toolbar" aria-label="视图与播放">
+        <a class="tool-btn" href="index.html" title="返回历代王朝总览">← 总览</a>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <div class="view-switch" role="tablist" aria-label="视图切换">
+          <button class="tool-btn is-active" id="view-sequence" role="tab" aria-selected="true" type="button">
+            <span class="tool-glyph">序</span> 玉牒序图
+          </button>
+          <button class="tool-btn" id="view-genealogy" role="tab" aria-selected="false" type="button">
+            <span class="tool-glyph">系</span> 世系谱
+          </button>
+        </div>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button class="tool-btn" id="btn-play" type="button" title="按编年顺序演进">
+          <span class="tool-glyph" id="play-glyph">▶</span> <span id="play-label">编年演进</span>
+        </button>
+        <button class="tool-btn icon-only" id="btn-prev" type="button" title="上一帝（←）" aria-label="上一帝">‹</button>
+        <button class="tool-btn icon-only" id="btn-next" type="button" title="下一帝（→）" aria-label="下一帝">›</button>
+      </nav>
+    </header>
+
+    <!-- 主体：左卷 + 右本纪 -->
+    <main id="workspace" class="workspace">
+      <section id="chronicle" class="chronicle" aria-label="山河经纬 · 卷一 大唐 · 玉牒序">
+        <!-- 卷首题跋 -->
+        <div class="colophon">
+          <div class="colophon-title">
+            <div class="vertical-title" aria-hidden="true">大唐玉牒序</div>
+            <div class="colophon-seal" aria-hidden="true"><span>大唐</span><span>玉牒</span></div>
+          </div>
+          <div class="colophon-text">
+            <div class="colophon-kicker">卷首 · 纪略</div>
+            <p id="dynasty-intro"></p>
+            <div class="colophon-stats" id="colophon-stats"></div>
+          </div>
+        </div>
+
+        <!-- 编年演进浮条 -->
+        <div id="play-ribbon" class="play-ribbon is-hidden" aria-live="polite">
+          <span class="play-ribbon-year" id="play-ribbon-year"></span>
+          <span class="play-ribbon-text" id="play-ribbon-text"></span>
+          <button class="play-ribbon-close" id="btn-play-stop" type="button" title="停止演进">止</button>
+        </div>
+
+        <!-- 序图视图 -->
+        <div id="sequence-view" class="sequence-view">
+          <!-- 分期带 -->
+          <div class="era-strip" id="era-strip" aria-label="历史分期"></div>
+
+          <!-- 国祚带：按真实在位时长 -->
+          <div class="reign-section">
+            <div class="section-label">
+              <span class="label-zh">國祚帶</span>
+              <span class="label-note">宽窄依在位年数 · 起讫严密相衔</span>
+            </div>
+            <div class="reign-track-wrap">
+              <div class="reign-track" id="reign-track"></div>
+              <div class="milestone-needles" id="milestone-needles"></div>
+            </div>
+            <div class="year-axis" id="year-axis"></div>
+          </div>
+
+          <!-- 玉牒序：二十一席位 -->
+          <div class="tablet-section">
+            <div class="section-label">
+              <span class="label-zh">玉牒序</span>
+              <span class="label-note">二十一帝 · 依庙号序列 · 点击阅本纪</span>
+              <span class="tablet-nav">
+                <button id="scroll-left" type="button" title="左移">‹</button>
+                <button id="scroll-right" type="button" title="右移">›</button>
+              </span>
+            </div>
+            <div class="tablet-scroller" id="tablet-scroller">
+              <div class="tablet-row" id="tablet-row"></div>
+            </div>
+          </div>
+
+          <!-- 大事年表刻度 -->
+          <div class="milestone-legend" id="milestone-legend"></div>
+        </div>
+
+        <!-- 世系谱视图 -->
+        <div id="genealogy-view" class="genealogy-view is-hidden" aria-label="李唐世系谱">
+          <div class="section-label">
+            <span class="label-zh">李唐世系譜</span>
+            <span class="label-note">实线为父子嫡承 · 朱虚线为武周改命 · 点击节点阅本纪</span>
+          </div>
+          <div class="genealogy-canvas" id="genealogy-canvas"></div>
+        </div>
+      </section>
+
+      <!-- 右侧本纪详览 -->
+      <aside id="annals" class="annals" aria-label="帝王本纪">
+        <div class="annals-inner" id="annals-inner"></div>
+      </aside>
+    </main>
+
+    <!-- 卷尾注脚 -->
+    <footer class="foot-bar">
+      <div class="foot-left">
+        <span class="foot-seal" aria-hidden="true">唐</span>
+        <span>山河经纬 · 历史时空图谱 · 卷一 大唐 · 玉牒序</span>
+        <span class="foot-dot">·</span>
+        <span class="foot-muted">← → 切换帝王　　Space 编年演进</span>
+      </div>
+      <div class="foot-right">纪年与史实参酌《旧唐书》《新唐书》《资治通鉴》</div>
+    </footer>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

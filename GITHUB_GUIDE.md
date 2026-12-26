@@ -3,7 +3,7 @@
 本指南手把手说明如何把本项目放到你自己的 GitHub 仓库，并开启在线预览（GitHub Pages）。  
 全程只需 **建一个空仓库 + 几条命令**，约 5 分钟。
 
-> 下文中 `<仓库名>` 与 `<你的用户名>` 请替换为实际值，例如仓库名可用 `emperor-chronicle` 或 `digui-xutu`。
+> 下文中 `<仓库名>` 与 `<你的用户名>` 请替换为实际值，本项目建议仓库名 `shanhe-jingwei`（山河经纬）。
 
 ---
 
@@ -26,8 +26,8 @@ git config --global user.email "你的邮箱@example.com"
 
 1. 登录 GitHub，点右上角 **＋ → New repository**。
 2. 填写：
-   - **Repository name**：如 `emperor-chronicle`
-   - **Description**（可选）：`历代王朝人物序图 · 卷一 大唐 | 以帝王为主线的历史编年可视化`
+   - **Repository name**：`shanhe-jingwei`
+   - **Description**（可选）：`山河经纬 · 历史时空图谱 | 卷一 大唐 · 玉牒序（人物编年与世系），渐次纳入疆域舆图`
    - 选 **Public**（公开，才能免费用 GitHub Pages）或 Private
    - **不要勾选** "Add a README file"、".gitignore"、"license" —— 保持仓库为空，避免与本地文件冲突
 3. 点 **Create repository**。
@@ -52,7 +52,7 @@ git branch -M main
 git add .
 
 # 首次提交
-git commit -m "初版：帝王序图·卷一 大唐"
+git commit -m "初版：山河经纬·卷一 大唐·玉牒序"
 ```
 
 可先预览将要提交的文件，确认没有多余内容：
@@ -123,6 +123,6 @@ git push
 
 ## 可选：完善仓库门面
 
-- **About（右侧栏）**：添加 Description、Website（填 Pages 地址）、Topics（如 `chinese-history`、`tang-dynasty`、`timeline`、`data-visualization`）。
+- **About（右侧栏）**：添加 Description、Website（填 Pages 地址）、Topics（如 `chinese-history`、`tang-dynasty`、`historical-atlas`、`timeline`、`data-visualization`）。
 - **自定义域名**：Pages 设置中可绑定已备案的自定义域名（需国内服务器备案后再接入）。
 - **置顶说明**：`README.md` 会自动显示为仓库首页，包含项目预览图与完整使用说明，无需额外操作。

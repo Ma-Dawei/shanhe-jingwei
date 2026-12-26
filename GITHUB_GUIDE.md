@@ -38,11 +38,13 @@ git config --global user.email "你的邮箱@example.com"
 
 ## 第二步：本地初始化并提交
 
-在项目文件夹 `imperial-chronicle/` 中打开 Git Bash（或 PowerShell / 终端），依次执行：
+在项目文件夹 `shanhe-jingwei/` 中打开 Git Bash（或 PowerShell / 终端）。
+
+> 本项目本地**已完成** `git init`、设为 `main` 分支并完成首次提交，你无需重复执行以下命令；仅在从零重建时才需要：
 
 ```bash
 # 进入项目目录（按你的实际路径调整）
-cd "D:/WorkBuddy/2026-12-22-20-54-44/imperial-chronicle"
+cd "D:/WorkBuddy/2026-12-22-20-54-44/shanhe-jingwei"
 
 # 初始化 git 仓库，并把默认分支设为 main
 git init

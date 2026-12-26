@@ -101,7 +101,7 @@ npx serve .
 ## 目录结构
 
 ```text
-imperial-chronicle/
+shanhe-jingwei/
 ├── index.html                 # 页面骨架（卷首、序图、本纪、世系谱）
 ├── css/
 │   └── style.css              # 宣纸朱砂视觉体系与响应式布局

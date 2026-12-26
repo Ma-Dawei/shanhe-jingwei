@@ -1404,3 +1404,61 @@ a.tool-btn { text-decoration: none; }
   .band-seg.is-narrow .band-name { display: none; }
   .band-par { font-size: 10px; letter-spacing: 0.02em; }
 }
+
+
+/* ============================================================
+   历代统绪图（总览页 · 自上而下的脉络线图）
+   ============================================================ */
+.ov-left { min-width: 0; }
+.ov-lineage-sec { margin-bottom: 20px; }
+.ov-lineage {
+  margin-top: 4px;
+  padding: 6px 4px 2px;
+  background: rgba(250, 246, 237, 0.55);
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  overflow-x: auto;
+}
+.ov-lineage svg { display: block; width: 100%; height: auto; min-width: 600px; }
+
+.lin-edge { fill: none; stroke: #8b8073; stroke-width: 1.3; }
+.lin-edge.is-side { stroke-dasharray: 4 3; }
+.lin-edge.is-war { stroke: var(--vermilion); stroke-width: 1.5; }
+
+.lin-card {
+  fill: #fdfaf2;
+  stroke: rgba(42, 37, 32, 0.22);
+  stroke-width: 1;
+  transition: stroke 0.15s ease, fill 0.15s ease; }
+.lin-strip { fill: var(--tone); }
+.lin-name {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--ink);
+  letter-spacing: 0.06em; }
+.lin-span {
+  font-family: var(--serif);
+  font-size: 9.5px;
+  fill: var(--ink-muted);
+  letter-spacing: 0.02em; }
+.lin-ready-dot { fill: var(--vermilion); }
+.lin-foot {
+  font-family: var(--serif);
+  font-size: 10.5px;
+  fill: var(--ink-muted);
+  text-anchor: middle;
+  letter-spacing: 0.18em; }
+
+.lin-node { cursor: pointer; outline: none; }
+.lin-node:hover .lin-card,
+.lin-node:focus-visible .lin-card { stroke: var(--vermilion); fill: #fffaf0; }
+.lin-node.is-selected .lin-card { stroke: var(--vermilion); stroke-width: 2; fill: #fdf6e8; }
+
+
+/* 并立带：辽 / 西夏 / 金 时间重叠，分三道错开 */
+.ov-parallel { height: 50px; }
+.band-par { top: auto; bottom: auto; height: 13px; font-size: 9.5px; letter-spacing: 0.04em; }
+@media (max-width: 720px) {
+  .band-par { font-size: 9px; letter-spacing: 0; }
+}

@@ -290,7 +290,7 @@ window.DYNASTIES = (function () {
     {
       id: 'liao', name: '辽', full: '大辽', period: 'songyuan',
       from: 916, to: 1125, span: '公元916 — 1125', years: '二百一十年',
-      capital: '上京临潢府', founder: '辽太祖耶律阿保机', last: '天祚帝', parallel: true,
+      capital: '上京临潢府', founder: '辽太祖耶律阿保机', last: '天祚帝', parallel: true, lane: 0,
       summary:
         '契丹耶律阿保机建国，初号大契丹，后改称辽；据幽云十六州，行南北面官制，' +
         '与北宋南北对峙。终为女真金所灭，宗室西迁而立西辽。',
@@ -304,7 +304,7 @@ window.DYNASTIES = (function () {
     {
       id: 'xixia', name: '西夏', full: '大白高国', period: 'songyuan',
       from: 1038, to: 1227, span: '公元1038 — 1227', years: '一百九十年',
-      capital: '兴庆府（今银川）', founder: '夏景宗李元昊', last: '夏末主李睍', parallel: true,
+      capital: '兴庆府（今银川）', founder: '夏景宗李元昊', last: '夏末主李睍', parallel: true, lane: 1,
       summary:
         '党项拓跋氏据河西，李元昊称帝建国，创西夏文，控丝路要冲。周旋于宋、辽、金之间' +
         '近二百年，终为蒙古所灭。',
@@ -317,7 +317,7 @@ window.DYNASTIES = (function () {
     {
       id: 'jin', name: '金', full: '大金', period: 'songyuan',
       from: 1115, to: 1234, span: '公元1115 — 1234', years: '一百二十年',
-      capital: '会宁 → 中都（今北京）', founder: '金太祖完颜阿骨打', last: '金哀宗', parallel: true,
+      capital: '会宁 → 中都（今北京）', founder: '金太祖完颜阿骨打', last: '金哀宗', parallel: true, lane: 2,
       summary:
         '女真完颜部起兵反辽，十年而灭辽，继而南下破汴，酿靖康之变；迁都燕京，汉化渐深。' +
         '后为蒙宋联军所灭。',

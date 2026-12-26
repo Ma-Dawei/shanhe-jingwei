@@ -63,10 +63,11 @@
     $('#ov-parallel-track').innerHTML = par.map((d) => {
       const left = pctLeft(d.from);
       const w = pctWidth(d.from, d.to);
+      const lane = d.lane || 0;
       const title = d.name + '　' + d.span + '　' + d.years;
       return (
         '<button class="band-par tone-' + d.period + '" data-id="' + d.id + '"' +
-        ' style="left:' + left.toFixed(3) + '%;width:' + w.toFixed(3) + '%"' +
+        ' style="left:' + left.toFixed(3) + '%;width:' + w.toFixed(3) + '%;top:' + (3 + lane * 15) + 'px"' +
         ' title="' + esc(title) + '">' + esc(d.name) + '</button>'
       );
     }).join('');
@@ -150,12 +151,127 @@
     );
   }
 
+  /* ---------- 历代统绪（自上而下的脉络线图） ---------- */
+  const LINEAGE = {
+    nodes: [
+      { id: 'xia',      dyn: 'xia',        name: '夏',     span: '约前2070—前1600', row: 0,  col: 0,  tone: 'ancient' },
+      { id: 'shang',    dyn: 'shang',      name: '商',     span: '约前1600—前1046', row: 1,  col: 0,  tone: 'ancient' },
+      { id: 'xizhou',   dyn: 'xizhou',     name: '西周',   span: '前1046—前771',   row: 2,  col: 0,  tone: 'ancient' },
+      { id: 'chunqiu',  dyn: 'chunqiu',    name: '春秋',   span: '前770—前476',    row: 3,  col: 0,  tone: 'ancient' },
+      { id: 'zhanguo',  dyn: 'zhanguo',    name: '战国',   span: '前475—前221',    row: 4,  col: 0,  tone: 'ancient' },
+      { id: 'qin',      dyn: 'qin',        name: '秦',     span: '前221—前207',    row: 5,  col: 0,  tone: 'qinhan' },
+      { id: 'xihan',    dyn: 'xihan',      name: '西汉',   span: '前202—公元8',    row: 6,  col: 0,  tone: 'qinhan' },
+      { id: 'xin',      dyn: 'xin',        name: '新',     span: '9—23 篡汉',      row: 7,  col: 1,  tone: 'qinhan' },
+      { id: 'donghan',  dyn: 'donghan',    name: '东汉',   span: '25—220',         row: 8,  col: 0,  tone: 'qinhan' },
+      { id: 'shu',      dyn: 'sanguo',     name: '蜀',     span: '221—263',        row: 9,  col: -1, tone: 'weijin' },
+      { id: 'wei',      dyn: 'sanguo',     name: '魏',     span: '220—266',        row: 9,  col: 0,  tone: 'weijin' },
+      { id: 'wu',       dyn: 'sanguo',     name: '吴',     span: '222—280',        row: 9,  col: 1,  tone: 'weijin' },
+      { id: 'xijin',    dyn: 'xijin',      name: '西晋',   span: '266—316',        row: 10, col: 0,  tone: 'weijin' },
+      { id: 'dongjin',  dyn: 'dongjin',    name: '东晋',   span: '317—420',        row: 11, col: -1, tone: 'weijin' },
+      { id: 'shiliu',   dyn: 'dongjin',    name: '十六国', span: '304—439 并立',   row: 11, col: 1,  tone: 'weijin' },
+      { id: 'nanchao',  dyn: 'nanbeichao', name: '南朝',   span: '宋齐梁陈 420—589', row: 12, col: -1, tone: 'weijin' },
+      { id: 'beichao',  dyn: 'nanbeichao', name: '北朝',   span: '北魏至北周 386—581', row: 12, col: 1, tone: 'weijin' },
+      { id: 'sui',      dyn: 'sui',        name: '隋',     span: '581—618',        row: 13, col: 0,  tone: 'suitang' },
+      { id: 'tang',     dyn: 'tang',       name: '唐',     span: '618—907 · 含武周', row: 14, col: 0, tone: 'suitang', ready: true },
+      { id: 'wudai',    dyn: 'wudai',      name: '五代',   span: '后梁至后周 907—960', row: 15, col: 0, tone: 'songyuan' },
+      { id: 'shiguo',   dyn: 'wudai',      name: '十国',   span: '902—979 并立',   row: 15, col: 1,  tone: 'songyuan' },
+      { id: 'beisong',  dyn: 'beisong',    name: '北宋',   span: '960—1127',       row: 16, col: 0,  tone: 'songyuan' },
+      { id: 'liao',     dyn: 'liao',       name: '辽',     span: '916—1125 并立',  row: 16, col: -1, tone: 'songyuan' },
+      { id: 'xixia',    dyn: 'xixia',      name: '西夏',   span: '1038—1227 并立', row: 16, col: 1,  tone: 'songyuan' },
+      { id: 'nansong',  dyn: 'nansong',    name: '南宋',   span: '1127—1279',      row: 17, col: 0,  tone: 'songyuan' },
+      { id: 'jin',      dyn: 'jin',        name: '金',     span: '1115—1234 并立', row: 17, col: -1, tone: 'songyuan' },
+      { id: 'yuan',     dyn: 'yuan',       name: '元',     span: '1271—1368',      row: 18, col: 0,  tone: 'songyuan' },
+      { id: 'ming',     dyn: 'ming',       name: '明',     span: '1368—1644',      row: 19, col: 0,  tone: 'mingqing' },
+      { id: 'qing',     dyn: 'qing',       name: '清',     span: '1636—1912',      row: 20, col: 0,  tone: 'mingqing' }
+    ],
+    edges: [
+      ['xia', 'shang', 'main'], ['shang', 'xizhou', 'main'], ['xizhou', 'chunqiu', 'main'],
+      ['chunqiu', 'zhanguo', 'main'], ['zhanguo', 'qin', 'main'], ['qin', 'xihan', 'main'],
+      ['xihan', 'xin', 'side'], ['xin', 'donghan', 'side'],
+      ['xihan', 'donghan', 'main'],
+      ['donghan', 'wei', 'main'], ['donghan', 'shu', 'side'], ['donghan', 'wu', 'side'],
+      ['wei', 'xijin', 'main'], ['shu', 'xijin', 'war'], ['wu', 'xijin', 'war'],
+      ['xijin', 'dongjin', 'main'], ['xijin', 'shiliu', 'side'],
+      ['dongjin', 'nanchao', 'main'], ['shiliu', 'beichao', 'main'],
+      ['beichao', 'sui', 'main'], ['nanchao', 'sui', 'war'],
+      ['sui', 'tang', 'main'],
+      ['tang', 'wudai', 'main'], ['tang', 'shiguo', 'side'],
+      ['wudai', 'beisong', 'main'],
+      ['beisong', 'nansong', 'main'], ['liao', 'jin', 'side'], ['beisong', 'jin', 'war'],
+      ['nansong', 'yuan', 'war'], ['jin', 'yuan', 'war'], ['xixia', 'yuan', 'war'],
+      ['yuan', 'ming', 'war'], ['ming', 'qing', 'war']
+    ]
+  };
+
+  const LIN = { W: 760, CX: 380, COLW: 176, ROWH: 64, TOP: 28, NW: 132, NH: 40 };
+
+  function renderLineage() {
+    const pos = {};
+    LINEAGE.nodes.forEach((n) => {
+      pos[n.id] = { x: LIN.CX + n.col * LIN.COLW, y: LIN.TOP + n.row * LIN.ROWH + LIN.NH / 2, n: n };
+    });
+    const H = LIN.TOP + 21 * LIN.ROWH + 34;
+
+    const pathFor = (a, b) => {
+      const p = pos[a], c = pos[b];
+      if (!p || !c) return '';
+      const x1 = p.x, y1 = p.y + LIN.NH / 2,
+        x2 = c.x, y2 = c.y - LIN.NH / 2 - 1;
+      if (Math.abs(x1 - x2) < 1) return 'M' + x1 + ',' + y1 + ' L' + x1 + ',' + y2;
+      // 跨越多行的连线（如西夏→元）贴近子节点再折返，避免横穿中间一行
+      const multiRow = (c.n.row - p.n.row) > 1;
+      const my = multiRow ? y2 - 13 : y1 + (y2 - y1) * 0.52;
+      const dir = x2 > x1 ? 1 : -1;
+      const r = Math.min(7, Math.abs(my - y1) - 1, Math.abs(y2 - my) - 1);
+      return 'M' + x1 + ',' + y1 +
+        ' L' + x1 + ',' + (my - r) +
+        ' Q' + x1 + ',' + my + ' ' + (x1 + dir * r) + ',' + my +
+        ' L' + (x2 - dir * r) + ',' + my +
+        ' Q' + x2 + ',' + my + ' ' + x2 + ',' + (my + r) +
+        ' L' + x2 + ',' + y2;
+    };
+
+    let svg = '<defs>' +
+      '<marker id="ln-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">' +
+      '<path d="M0,1 L7,4 L0,7 z" fill="#8b8073"/></marker>' +
+      '<marker id="ln-arrow-red" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">' +
+      '<path d="M0,1 L7,4 L0,7 z" fill="#b5452f"/></marker>' +
+      '</defs>';
+
+    LINEAGE.edges.forEach((e) => {
+      const kind = e[2];
+      svg += '<path class="lin-edge is-' + kind + '" d="' + pathFor(e[0], e[1]) + '"' +
+        ' marker-end="url(#' + (kind === 'war' ? 'ln-arrow-red' : 'ln-arrow') + ')"/>';
+    });
+
+    LINEAGE.nodes.forEach((n) => {
+      const p = pos[n.id];
+      svg += '<g class="lin-node tone-' + n.tone + (n.ready ? ' is-ready' : '') + '"' +
+        ' data-dyn="' + n.dyn + '" transform="translate(' + p.x + ',' + p.y + ')"' +
+        ' role="button" tabindex="0" aria-label="' + esc(n.name + ' ' + n.span) + '">' +
+        '<rect class="lin-card" x="' + (-LIN.NW / 2) + '" y="' + (-LIN.NH / 2) + '" width="' + LIN.NW + '" height="' + LIN.NH + '" rx="3"/>' +
+        '<rect class="lin-strip" x="' + (-LIN.NW / 2) + '" y="' + (-LIN.NH / 2 + 1) + '" width="3" height="' + (LIN.NH - 2) + '"/>' +
+        '<text class="lin-name" x="' + (-LIN.NW / 2 + 13) + '" y="-3">' + esc(n.name) + '</text>' +
+        '<text class="lin-span" x="' + (-LIN.NW / 2 + 13) + '" y="13">' + esc(n.span) + '</text>' +
+        (n.ready ? '<circle class="lin-ready-dot" cx="' + (LIN.NW / 2 - 11) + '" cy="' + (-LIN.NH / 2 + 11) + '" r="3"/>' : '') +
+        '</g>';
+    });
+
+    svg += '<text class="lin-foot" x="' + (LIN.W / 2) + '" y="' + (H - 12) + '">凡二十九节 · 二十四朝 · 自夏至清约四千年</text>';
+
+    document.getElementById('ov-lineage').innerHTML =
+      '<svg viewBox="0 0 ' + LIN.W + ' ' + H + '" width="100%" role="img" aria-label="历代统绪图">' + svg + '</svg>';
+  }
+
   /* ---------- 选中联动 ---------- */
   function select(id, opts) {
     if (!byId[id]) return;
     current = id;
     document.querySelectorAll('.band-seg, .band-par, .ov-card').forEach((el) => {
       el.classList.toggle('is-selected', el.getAttribute('data-id') === id);
+    });
+    document.querySelectorAll('.lin-node').forEach((el) => {
+      el.classList.toggle('is-selected', el.getAttribute('data-dyn') === id);
     });
     renderDetail(byId[id]);
     if (window.history && history.replaceState) {
@@ -183,6 +299,26 @@
     $('#ov-parallel-track').addEventListener('click', onClick);
     $('#ov-cards').addEventListener('click', onClick);
 
+    // 统绪图节点：点击选中对应朝代（不滚动到卡片，保持图内位置）
+    const linSelect = (g) => {
+      select(g.getAttribute('data-dyn'), { scrollCard: false });
+      if (window.innerWidth <= 980) {
+        const det = $('#ov-detail');
+        if (det && det.scrollIntoView) det.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }
+    };
+    $('#ov-lineage').addEventListener('click', (e) => {
+      const g = e.target.closest('.lin-node');
+      if (g) linSelect(g);
+    });
+    $('#ov-lineage').addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const g = e.target.closest('.lin-node');
+      if (!g) return;
+      e.preventDefault();
+      linSelect(g);
+    });
+
     document.addEventListener('keydown', (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
@@ -197,6 +333,7 @@
 
   renderIntro();
   renderBand();
+  renderLineage();
   renderCards();
   bind();
   const fromHash = (location.hash || '').replace('#', '');

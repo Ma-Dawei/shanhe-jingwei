@@ -58,9 +58,20 @@
         <div class="ov-era-legend" id="ov-era-legend"></div>
       </section>
 
-      <!-- 左：分组卡片　右：要略 -->
+      <!-- 左：统绪图 + 分组卡片　右：要略 -->
       <div class="ov-columns">
-        <section class="ov-cards" id="ov-cards" aria-label="二十四朝卡片"></section>
+        <div class="ov-left">
+          <!-- 历代统绪：自上而下的脉络线图 -->
+          <section class="ov-lineage-sec" aria-label="历代统绪图">
+            <div class="section-label">
+              <span class="label-zh">歷代統緒</span>
+              <span class="label-note">自上而下 · 实线相承 · 朱线征灭 · 虚线并立分途 · 点击节点阅其要略</span>
+            </div>
+            <div class="ov-lineage" id="ov-lineage"></div>
+          </section>
+
+          <section class="ov-cards" id="ov-cards" aria-label="二十四朝卡片"></section>
+        </div>
         <aside class="ov-detail" id="ov-detail" aria-live="polite"></aside>
       </div>
     </main>

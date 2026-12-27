@@ -372,6 +372,26 @@
       if (e.target.closest('.detail-back')) selectOverview();
     });
 
+    // 顶栏「总览」：已在总览页时回到总序概览（同文档点击否则会保留 #朝代 的 hash）
+    const homeLink = document.querySelector('.toolbar a[href="index.html"]');
+    if (homeLink) {
+      homeLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        selectOverview();
+        if (window.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    // 地址 hash 变化（前进/后退、手改地址）与要略状态保持同步
+    window.addEventListener('hashchange', () => {
+      const h = (location.hash || '').replace('#', '');
+      if (h && byId[h]) {
+        if (current !== h) select(h, { scrollCard: false });
+      } else if (!h && current !== null) {
+        selectOverview();
+      }
+    });
+
     // 统绪图节点：点击选中对应朝代（不滚动到卡片，保持图内位置）
     const linSelect = (g) => {
       select(g.getAttribute('data-dyn'), { scrollCard: false });

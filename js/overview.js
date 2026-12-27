@@ -25,7 +25,7 @@
   const periodById = {};
   PERIODS.forEach((p) => { periodById[p.id] = p; });
 
-  let current = 'tang';
+  let current = null; // null 表示总序要略（未选具体朝代）
 
   /* ---------- 卷首 ---------- */
   function renderIntro() {
@@ -131,12 +131,13 @@
     const action = d.status === 'ready'
       ? '<a class="ov-enter" href="' + esc(d.href) + '"><span class="ov-enter-k">' + esc(d.volume) + '</span> ' +
         '<span class="ov-enter-t">入卷 · ' + esc(d.chapter) + '</span><b>→</b></a>' +
-        '<p class="ov-enter-note">二十一帝 · 国祚带 · 玉牒序 · 世系谱</p>'
+        '<p class="ov-enter-note">国祚带 · 玉牒序 · 本纪 · 纪年要事</p>'
       : '<div class="ov-soon">此卷待续<em>人物玉牒与疆域舆图，将依次开卷</em></div>';
 
     $('#ov-detail').innerHTML = (
       '<div class="detail-inner">' +
-      '<div class="detail-kicker">' + kicker + '</div>' +
+      '<div class="detail-kicker"><span>' + kicker + '</span>' +
+      '<button class="detail-back" type="button" title="返回总序概览">总序</button></div>' +
       '<div class="detail-title-row">' +
       '<h2 class="detail-name">' + esc(d.name) + '</h2>' +
       '<div class="detail-full">' + esc(d.full) + '</div>' +
@@ -150,6 +151,55 @@
       action +
       '</div>'
     );
+  }
+
+  /* ---------- 总序要略（未选具体朝代时右侧所示） ---------- */
+  function renderOverviewDetail() {
+    const volSeen = {};
+    LIST.filter((d) => d.status === 'ready' && d.href).forEach((d) => { volSeen[d.href] = 1; });
+    const volCount = Object.keys(volSeen).length;
+
+    const periodsHtml = PERIODS.map((p) => (
+      '<li class="ovd-period">' +
+      '<div class="ovd-period-top"><i class="ovd-dot tone-' + p.id + '" aria-hidden="true"></i>' +
+      '<span class="ovd-period-name">' + esc(p.name) + '</span>' +
+      '<span class="ovd-period-note">' + esc(p.note) + '</span></div>' +
+      '<span class="ovd-period-span">' + esc(p.span) + '</span></li>'
+    )).join('');
+
+    $('#ov-detail').innerHTML = (
+      '<div class="detail-inner">' +
+      '<div class="detail-kicker"><span>总序 · 历代王朝</span></div>' +
+      '<div class="detail-title-row">' +
+      '<h2 class="detail-name">历代总览</h2>' +
+      '<div class="detail-full">二十四朝</div>' +
+      '</div>' +
+      '<dl class="detail-meta">' +
+      '<div class="detail-meta-row"><dt>时代</dt><dd>约前二千一百年 — 公元一九一二年（四千余年）</dd></div>' +
+      '<div class="detail-meta-row"><dt>王朝</dt><dd>二十四朝，另有辽、西夏、金并立</dd></div>' +
+      '<div class="detail-meta-row"><dt>卷帙</dt><dd>玉牒序已开 ' + volCount + ' 卷</dd></div>' +
+      '</dl>' +
+      '<p class="detail-summary">' + esc(META.intro) + '</p>' +
+      '<div class="detail-events-label">分期</div>' +
+      '<ul class="ovd-periods">' + periodsHtml + '</ul>' +
+      '<p class="ovd-hint">点总序带色块、统绪图节点或王朝卡片，右栏即现该朝要略；已成卷者可直接入卷。</p>' +
+      '<a class="ov-enter" href="tang.html"><span class="ov-enter-k">卷首</span> ' +
+      '<span class="ov-enter-t">入卷 · 大唐玉牒序</span><b>→</b></a>' +
+      '<p class="ov-enter-note">二十一帝 · 国祚带 · 玉牒序 · 世系谱</p>' +
+      '</div>'
+    );
+  }
+
+  /* ---------- 返回总序要略 ---------- */
+  function selectOverview() {
+    current = null;
+    document.querySelectorAll('.band-seg, .band-par, .ov-card, .lin-node').forEach((el) => {
+      el.classList.remove('is-selected');
+    });
+    renderOverviewDetail();
+    if (window.history && history.replaceState) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    }
   }
 
   /* ---------- 历代统绪（自上而下的脉络线图） ---------- */
@@ -317,6 +367,11 @@
     $('#ov-parallel-track').addEventListener('click', onClick);
     $('#ov-cards').addEventListener('click', onClick);
 
+    // 要略中的「总序」小按钮：回到总序概览
+    $('#ov-detail').addEventListener('click', (e) => {
+      if (e.target.closest('.detail-back')) selectOverview();
+    });
+
     // 统绪图节点：点击选中对应朝代（不滚动到卡片，保持图内位置）
     const linSelect = (g) => {
       select(g.getAttribute('data-dyn'), { scrollCard: false });
@@ -342,8 +397,12 @@
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       const seq = LIST.slice().sort((a, b) => a.from - b.from);
       let i = seq.findIndex((d) => d.id === current);
-      if (i < 0) return;
-      i = Math.max(0, Math.min(seq.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)));
+      if (i < 0) {
+        // 总序态下按方向键：→ 自首朝起，← 自末朝起
+        i = e.key === 'ArrowRight' ? 0 : seq.length - 1;
+      } else {
+        i = Math.max(0, Math.min(seq.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)));
+      }
       e.preventDefault();
       const cardsVisible = !$('#ov-cards').classList.contains('is-hidden');
       select(seq[i].id, { scrollCard: cardsVisible });
@@ -411,5 +470,6 @@
   bind();
   buildVolMenu();
   const fromHash = (location.hash || '').replace('#', '');
-  select(byId[fromHash] ? fromHash : 'tang');
+  if (fromHash && byId[fromHash]) select(fromHash);
+  else selectOverview();
 })();

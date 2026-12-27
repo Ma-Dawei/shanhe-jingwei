@@ -283,13 +283,30 @@
     }
   }
 
+  /* ---------- 统绪图 / 王朝卡片 切换 ---------- */
+  function switchTab(which) {
+    const isLineage = which === 'lineage';
+    document.querySelectorAll('.ov-tab').forEach((t) => {
+      const on = t.getAttribute('data-tab') === which;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    const lp = $('#pane-lineage'), cp = $('#ov-cards');
+    if (lp) lp.classList.toggle('is-hidden', !isLineage);
+    if (cp) cp.classList.toggle('is-hidden', isLineage);
+  }
+
   function bind() {
+    document.querySelectorAll('.ov-tab').forEach((t) => {
+      t.addEventListener('click', () => switchTab(t.getAttribute('data-tab')));
+    });
     const onClick = (e) => {
       const el = e.target.closest('[data-id]');
       if (!el) return;
       const id = el.getAttribute('data-id');
-      // 卡片点选后在窄屏上让要略滑入视野
-      select(id, { scrollCard: true });
+      // 卡片点选后在窄屏上让要略滑入视野（仅在卡片面板可见时滚动卡片）
+      const cardsVisible = !$('#ov-cards').classList.contains('is-hidden');
+      select(id, { scrollCard: cardsVisible });
       if (window.innerWidth <= 980) {
         const det = $('#ov-detail');
         if (det && det.scrollIntoView) det.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -327,7 +344,8 @@
       if (i < 0) return;
       i = Math.max(0, Math.min(seq.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)));
       e.preventDefault();
-      select(seq[i].id, { scrollCard: true });
+      const cardsVisible = !$('#ov-cards').classList.contains('is-hidden');
+      select(seq[i].id, { scrollCard: cardsVisible });
     });
   }
 

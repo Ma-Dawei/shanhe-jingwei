@@ -1471,3 +1471,46 @@ a.tool-btn { text-decoration: none; }
 }
 .reign-track.has-lanes .reign-seg { padding: 2px 0; }
 .reign-track.has-lanes .reign-seg-label { font-size: 10px; letter-spacing: 0.08em; }
+
+/* ============================================================
+   总览左栏：統緒圖 / 王朝一覽 页签切换
+   ============================================================ */
+.ov-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  margin: 0 0 14px;
+  border-bottom: 1px solid var(--hairline-strong);
+}
+.ov-tab {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 8px 18px 10px;
+  font-family: var(--calligraphy);
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color .16s ease, border-color .16s ease;
+}
+.ov-tab:hover { color: var(--ink); }
+.ov-tab.is-active {
+  color: var(--vermilion);
+  border-bottom-color: var(--vermilion);
+}
+.ov-tab-sub {
+  font-family: var(--serif);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-left: 6px;
+}
+.ov-pane.is-hidden { display: none; }
+@media (max-width: 720px) {
+  .ov-tabs { gap: 2px; margin-bottom: 10px; }
+  .ov-tab { padding: 7px 12px 8px; font-size: 16px; }
+  .ov-tab-sub { display: none; }
+}

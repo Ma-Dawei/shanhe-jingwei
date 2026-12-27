@@ -36,7 +36,7 @@
     '二十一', '二十二', '二十三', '二十四', '二十五', '二十六', '二十七', '二十八', '二十九', '三十', '三十一'];
 
   const pct = (year) => ((year - START) / TOTAL) * 100;
-  const fmtY = (y) => (y < 0 ? '前' + Math.abs(y) : String(y));
+  const fmtY = (y) => (y < 0 ? '前' + Math.abs(y) : (y === 0 ? '元年' : String(y)));
   const safe = (s) => String(s == null ? '' : s);
 
   let selected = 0;

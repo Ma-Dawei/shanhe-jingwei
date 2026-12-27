@@ -111,7 +111,7 @@ window.DYNASTIES = (function () {
         { t: '前209', d: '陈胜吴广揭竿大泽乡。' },
         { t: '前207', d: '子婴降刘邦，秦亡。' }
       ],
-      status: 'soon'
+      status: 'ready', volume: '卷五', href: 'volume.html?id=qin', chapter: '玉牒序'
     },
     {
       id: 'xihan', name: '西汉', full: '大汉', period: 'qinhan',
@@ -125,7 +125,7 @@ window.DYNASTIES = (function () {
         { t: '前138', d: '张骞出使西域，丝路遂通。' },
         { t: '公元8', d: '王莽受禅，西汉亡。' }
       ],
-      status: 'soon'
+      status: 'ready', volume: '卷六', href: 'volume.html?id=xihan', chapter: '玉牒序'
     },
     {
       id: 'xin', name: '新', full: '新莽', period: 'qinhan',
@@ -138,7 +138,7 @@ window.DYNASTIES = (function () {
         { t: '公元9', d: '王莽称帝，国号新。' },
         { t: '公元23', d: '昆阳之战，莽军大溃，王莽败死。' }
       ],
-      status: 'soon'
+      status: 'ready', volume: '卷七', href: 'volume.html?id=xin', chapter: '玉牒序'
     },
     {
       id: 'donghan', name: '东汉', full: '后汉', period: 'qinhan',
@@ -152,7 +152,7 @@ window.DYNASTIES = (function () {
         { t: '公元184', d: '黄巾起义，州郡蜂起。' },
         { t: '公元220', d: '曹丕代汉，东汉亡。' }
       ],
-      status: 'soon'
+      status: 'ready', volume: '卷八', href: 'volume.html?id=donghan', chapter: '玉牒序'
     },
 
     /* ---------- 魏晋南北朝 ---------- */

@@ -9,9 +9,10 @@ def fy(y):
     return ('前%d' % (-y)) if y < 0 else ('公元%d' % y)
 
 
-def build(meta, periods, milestones, rulers):
+def build(meta, periods, milestones, rulers, approx=True):
     cur = meta['span'][0]
     emps = []
+    pre = '约' if approx else ''
     for i, r in enumerate(rulers):
         frm, to = cur, cur + r['dur']
         cur = to
@@ -24,18 +25,18 @@ def build(meta, periods, milestones, rulers):
             'idx': i,
             'temple': r['temple'],
             'name': r['name'],
-            'courtesy': '—',
-            'era': '—',
-            'eraSpan': '约' + fy(frm) + ' — 约' + fy(to),
+            'courtesy': r.get('courtesy', '—'),
+            'era': r.get('era', '—'),
+            'eraSpan': r.get('eraSpan', pre + fy(frm) + ' — ' + pre + fy(to)),
             'from': frm,
             'to': to,
             'reignYears': r['dur'],
-            'posthumous': '—',
-            'mausoleum': '—',
+            'posthumous': r.get('posthumous', '—'),
+            'mausoleum': r.get('mausoleum', '—'),
             'parentLabel': r['parentLabel'],
             'parent': r.get('parent'),
             'relation': r['relation'],
-            'tone': tone,
+            'tone': r.get('tone', tone),
             'epithet': r['epithet'],
             'bio': r['bio'],
             'events': [({'year': '', 'text': ev} if isinstance(ev, str) else {'year': ev[0], 'text': ev[1]}) for ev in r['events']],
@@ -429,7 +430,14 @@ V['xizhou'] = build(dict(
 V['xizhou']['periods'] = [dict(name=p['name'], **{'from': p['from_']}, to=p['to'], note=p['note'], tone=p['tone'])
                           for p in V['xizhou']['periods']]
 
+# 合并秦汉卷（卷五—卷八）
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vol_qinhan
+V.update(vol_qinhan.build_all(build, fy))
+
 # 输出 JS
+ORDER = ('xia', 'shang', 'xizhou', 'qin', 'xihan', 'xin', 'donghan')
 lines = ['/* ============================================================',
          '   山河经纬 · 历史时空图谱 · 历代玉牒序 数据集',
          '   由 tools/gen_volumes.py 生成；字段说明见 README「数据格式与扩展指南」',
@@ -437,7 +445,7 @@ lines = ['/* ============================================================',
          'window.VOLUMES = (function () {',
          "  'use strict';",
          '  return {']
-for k in ('xia', 'shang', 'xizhou'):
+for k in ORDER:
     js = json.dumps(V[k], ensure_ascii=False, indent=2)
     js = '\n'.join('    ' + ln for ln in js.splitlines())
     lines.append("  '%s': %s," % (k, js.strip()))

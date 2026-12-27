@@ -76,8 +76,8 @@ def build_all(build, fy):
           posthumous='—', mausoleum='—', yfrom=264, to=280, lane=2),
     ]
     out['sanguo'] = build(dict(
-        id='sanguo', name='三国', fullName='魏蜀吴', shortName='三国', volume='卷十',
-        brandTitle='卷十 · 三国 · 玉牒序', verticalTitle='三國玉牒', seal=['三國', '玉牒'],
+        id='sanguo', name='三国', fullName='魏蜀吴', shortName='三国', volume='卷九',
+        brandTitle='卷九 · 三国 · 玉牒序', verticalTitle='三國玉牒', seal=['三國', '玉牒'],
         sealChar='帝', stamp='魏', rulerWord='主', titleLabel='庙号 / 姓名', eraLabel='年号',
         span=[220, 280],
         subtitle='公元二百二十年 — 公元二百八十年 · 九主 · 六十一年',
@@ -123,8 +123,8 @@ def build_all(build, fy):
           posthumous='愍皇帝', mausoleum='—'),
     ]
     out['xijin'] = build(dict(
-        id='xijin', name='西晋', fullName='西晋', shortName='晋', volume='卷十一',
-        brandTitle='卷十一 · 西晋 · 玉牒序', verticalTitle='西晉玉牒', seal=['西晉', '玉牒'],
+        id='xijin', name='西晋', fullName='西晋', shortName='晋', volume='卷十',
+        brandTitle='卷十 · 西晋 · 玉牒序', verticalTitle='西晉玉牒', seal=['西晉', '玉牒'],
         sealChar='帝', stamp='晋', rulerWord='帝', titleLabel='庙号 / 姓名', eraLabel='年号',
         span=[266, 316],
         subtitle='公元二百六十六年 — 公元三百一十六年 · 四帝 · 国祚五十年',
@@ -205,8 +205,8 @@ def build_all(build, fy):
           posthumous='恭皇帝', mausoleum='冲平陵'),
     ]
     out['dongjin'] = build(dict(
-        id='dongjin', name='东晋十六国', fullName='东晋 · 十六国', shortName='东晋', volume='卷十二',
-        brandTitle='卷十二 · 东晋十六国 · 玉牒序', verticalTitle='東晉玉牒', seal=['東晉', '玉牒'],
+        id='dongjin', name='东晋十六国', fullName='东晋 · 十六国', shortName='东晋', volume='卷十一',
+        brandTitle='卷十一 · 东晋十六国 · 玉牒序', verticalTitle='東晉玉牒', seal=['東晉', '玉牒'],
         sealChar='帝', stamp='晋', rulerWord='帝', titleLabel='庙号 / 姓名', eraLabel='年号',
         span=[317, 420],
         subtitle='公元三百一十七年 — 公元四百二十年 · 十一帝 · 一百零四年',
@@ -304,8 +304,8 @@ def build_all(build, fy):
           '以昏纵自速其亡，北周之祚，遂移于外戚杨氏。', posthumous='宣皇帝', mausoleum='定陵', yfrom=578, to=579, lane=1),
     ]
     out['nanbeichao'] = build(dict(
-        id='nanbeichao', name='南北朝', fullName='南朝 · 北朝', shortName='南北朝', volume='卷十三',
-        brandTitle='卷十三 · 南北朝 · 玉牒序', verticalTitle='南北朝玉牒', seal=['南北', '玉牒'],
+        id='nanbeichao', name='南北朝', fullName='南朝 · 北朝', shortName='南北朝', volume='卷十二',
+        brandTitle='卷十二 · 南北朝 · 玉牒序', verticalTitle='南北朝玉牒', seal=['南北', '玉牒'],
         sealChar='帝', stamp='南北', rulerWord='帝', titleLabel='庙号 / 姓名', eraLabel='年号',
         span=[386, 589],
         subtitle='公元三百八十六年 — 公元五百八十九年 · 十六主 · 南北对峙二百余年',
@@ -347,8 +347,8 @@ def build_all(build, fy):
           posthumous='恭皇帝', mausoleum='—'),
     ]
     out['sui'] = build(dict(
-        id='sui', name='隋', fullName='大隋', shortName='隋', volume='卷十四',
-        brandTitle='卷十四 · 大隋 · 玉牒序', verticalTitle='大隋玉牒', seal=['大隋', '玉牒'],
+        id='sui', name='隋', fullName='大隋', shortName='隋', volume='卷十三',
+        brandTitle='卷十三 · 大隋 · 玉牒序', verticalTitle='大隋玉牒', seal=['大隋', '玉牒'],
         sealChar='帝', stamp='隋', rulerWord='帝', titleLabel='庙号 / 姓名', eraLabel='年号',
         span=[581, 618],
         subtitle='公元五百八十一年 — 公元六百一十八年 · 三主 · 国祚三十七年',

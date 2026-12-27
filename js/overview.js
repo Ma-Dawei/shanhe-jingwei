@@ -158,6 +158,7 @@
     const volSeen = {};
     LIST.filter((d) => d.status === 'ready' && d.href).forEach((d) => { volSeen[d.href] = 1; });
     const volCount = Object.keys(volSeen).length;
+    const first = LIST[0]; // 按总序次序，卷一即首朝（夏）
 
     const periodsHtml = PERIODS.map((p) => (
       '<li class="ovd-period">' +
@@ -183,9 +184,9 @@
       '<div class="detail-events-label">分期</div>' +
       '<ul class="ovd-periods">' + periodsHtml + '</ul>' +
       '<p class="ovd-hint">点总序带色块、统绪图节点或王朝卡片，右栏即现该朝要略；已成卷者可直接入卷。</p>' +
-      '<a class="ov-enter" href="tang.html"><span class="ov-enter-k">卷首</span> ' +
-      '<span class="ov-enter-t">入卷 · 大唐玉牒序</span><b>→</b></a>' +
-      '<p class="ov-enter-note">二十一帝 · 国祚带 · 玉牒序 · 世系谱</p>' +
+      '<a class="ov-enter" href="' + esc(first.href) + '"><span class="ov-enter-k">' + esc(first.volume) + '</span> ' +
+      '<span class="ov-enter-t">入卷 · ' + esc(first.name) + '玉牒序</span><b>→</b></a>' +
+      '<p class="ov-enter-note">自卷一首朝起 · 国祚带 · 玉牒序 · 本纪 · 世系谱</p>' +
       '</div>'
     );
   }
@@ -430,26 +431,21 @@
   }
 
   /* ---------- 顶栏「玉牒序 · 卷目」下拉 ---------- */
-  const CN_NUM = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十',
-    '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
-    '二十一', '二十二', '二十三', '二十四'];
   function buildVolMenu() {
     const panel = $('#vol-menu-panel');
     const toggle = $('#vol-menu-toggle');
     if (!panel || !toggle) return;
 
-    // 按卷去重（春秋、战国同属东周卷），依卷号先后排列
+    // 按卷去重（春秋、战国同属东周卷）；LIST 已依王朝先后排列，循其次序即成卷目
     const byHref = {};
     const vols = [];
     LIST.filter((d) => d.status === 'ready' && d.href).forEach((d) => {
       if (byHref[d.href]) { byHref[d.href].alias.push(d.name); return; }
-      const item = { vol: d.volume, name: d.name, alias: [], href: d.href, lead: d.id === 'tang' };
+      const item = { vol: d.volume, name: d.name, alias: [], href: d.href };
       byHref[d.href] = item;
       vols.push(item);
     });
     vols.forEach((v) => { if (v.alias.length) v.name += v.alias.join(''); });
-    const volNo = (v) => CN_NUM.indexOf(String(v.vol || '').replace('卷', ''));
-    vols.sort((a, b) => volNo(a) - volNo(b));
 
     panel.innerHTML = '<div class="vol-menu-head">玉牒序 · 共 ' + vols.length + ' 卷</div>'
       + '<div class="vol-menu-grid">'
@@ -457,7 +453,6 @@
         '<a class="vol-menu-item" role="menuitem" href="' + v.href + '">'
         + '<span class="vol-menu-no">' + esc(v.vol) + '</span>'
         + '<span class="vol-menu-name">' + esc(v.name) + '</span>'
-        + (v.lead ? '<span class="vol-menu-lead">卷首</span>' : '')
         + '</a>').join('')
       + '</div>';
 

@@ -101,8 +101,8 @@ def build_all(build, fy):
           '以「债台」之窘终八百年之祀，天子之末，可慨也夫。', posthumous='赧王', mausoleum='—'),
     ]
     return {'dongzhou': build(dict(
-        id='dongzhou', name='东周', fullName='东周 · 春秋战国', shortName='周', volume='卷五',
-        brandTitle='卷五 · 东周 · 春秋战国玉牒序', verticalTitle='東周玉牒', seal=['東周', '玉牒'],
+        id='dongzhou', name='东周', fullName='东周 · 春秋战国', shortName='周', volume='卷四',
+        brandTitle='卷四 · 东周 · 春秋战国玉牒序', verticalTitle='東周玉牒', seal=['東周', '玉牒'],
         sealChar='王', stamp='周', rulerWord='王', titleLabel='谥号 / 姓名', eraLabel='纪年',
         span=[-770, -256],
         subtitle='前七百七十年 — 前二百五十六年 · 二十王 · 五百一十五年',

@@ -27,7 +27,7 @@ git config --global user.email "你的邮箱@example.com"
 1. 登录 GitHub，点右上角 **＋ → New repository**。
 2. 填写：
    - **Repository name**：`shanhe-jingwei`
-   - **Description**（可选）：`山河经纬 · 历史时空图谱 | 卷一 大唐 · 玉牒序（人物编年与世系），渐次纳入疆域舆图`
+   - **Description**（可选）：`山河经纬 · 历史时空图谱 | 历代玉牒序（人物编年与世系），渐次纳入疆域舆图`
    - 选 **Public**（公开，才能免费用 GitHub Pages）或 Private
    - **不要勾选** "Add a README file"、".gitignore"、"license" —— 保持仓库为空，避免与本地文件冲突
 3. 点 **Create repository**。
@@ -54,7 +54,7 @@ git branch -M main
 git add .
 
 # 首次提交
-git commit -m "初版：山河经纬·卷一 大唐·玉牒序"
+git commit -m "初版：山河经纬·历代玉牒序"
 ```
 
 可先预览将要提交的文件，确认没有多余内容：

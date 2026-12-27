@@ -162,8 +162,8 @@ xia_rulers = [
 ]
 
 V['xia'] = build(dict(
-    id='xia', name='夏', fullName='夏后氏', shortName='夏后', volume='卷二',
-    brandTitle='卷二 · 夏后氏 · 玉牒序', verticalTitle='夏后玉牒', seal=['夏后', '玉牒'],
+    id='xia', name='夏', fullName='夏后氏', shortName='夏后', volume='卷一',
+    brandTitle='卷一 · 夏后氏 · 玉牒序', verticalTitle='夏后玉牒', seal=['夏后', '玉牒'],
     sealChar='王', stamp='夏', rulerWord='王', titleLabel='称号 / 姓名', eraLabel='纪年',
     span=[-2070, -1600],
     subtitle='约前二千零七十年 — 约前一千六百年 · 十七王 · 国祚约四百七十年',
@@ -340,8 +340,8 @@ shang_rulers = [
 ]
 
 V['shang'] = build(dict(
-    id='shang', name='商', fullName='殷商', shortName='商', volume='卷三',
-    brandTitle='卷三 · 殷商 · 玉牒序', verticalTitle='殷商玉牒', seal=['殷商', '玉牒'],
+    id='shang', name='商', fullName='殷商', shortName='商', volume='卷二',
+    brandTitle='卷二 · 殷商 · 玉牒序', verticalTitle='殷商玉牒', seal=['殷商', '玉牒'],
     sealChar='王', stamp='殷', rulerWord='王', titleLabel='称号 / 姓名', eraLabel='纪年',
     span=[-1600, -1046],
     subtitle='约前一千六百年 — 约前一千零四十六年 · 三十王 · 国祚约五百五十年',
@@ -427,8 +427,8 @@ xizhou_rulers = [
 ]
 
 V['xizhou'] = build(dict(
-    id='xizhou', name='西周', fullName='西周', shortName='周', volume='卷四',
-    brandTitle='卷四 · 西周 · 玉牒序', verticalTitle='两周玉牒', seal=['西周', '玉牒'],
+    id='xizhou', name='西周', fullName='西周', shortName='周', volume='卷三',
+    brandTitle='卷三 · 西周 · 玉牒序', verticalTitle='两周玉牒', seal=['西周', '玉牒'],
     sealChar='王', stamp='周', rulerWord='王', titleLabel='称号 / 姓名', eraLabel='纪年',
     span=[-1046, -771],
     subtitle='前一千零四十六年 — 前七百七十一年 · 十二王 · 国祚二百七十五年',

@@ -1591,15 +1591,6 @@ a.tool-btn { text-decoration: none; }
 }
 .vol-menu-item:hover .vol-menu-no { color: var(--vermilion); }
 .vol-menu-name { flex: 1; letter-spacing: 0.04em; }
-.vol-menu-lead {
-  flex: none;
-  font-size: 10px;
-  line-height: 1.5;
-  padding: 0 4px;
-  color: var(--vermilion);
-  border: 1px solid rgba(181, 69, 47, 0.4);
-  border-radius: 2px;
-}
 @media (max-width: 720px) {
   .vol-menu-panel { width: min(86vw, 344px); max-height: 60vh; padding: 10px 10px 12px; }
   .vol-menu-grid { gap: 2px 8px; }

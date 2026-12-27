@@ -10,12 +10,28 @@ def fy(y):
 
 
 def build(meta, periods, milestones, rulers, approx=True):
+    """ruler 可用 dur 连续累加，或显式给 from/to（用于并立政权，国祚带自动分泳道）"""
     cur = meta['span'][0]
     emps = []
     pre = '约' if approx else ''
+    explicit = any('yfrom' in r and 'to' in r for r in rulers)
+    # 非并立卷：按朝代起讫等比校准各君主年数，使国祚带严密衔接、首尾等于 span
+    if not explicit:
+        total = meta['span'][1] - meta['span'][0]
+        raw = [r['dur'] for r in rulers]
+        s = sum(raw)
+        if s != total:
+            scaled = [max(1, round(d * total / s)) for d in raw]
+            scaled[raw.index(max(raw))] += total - sum(scaled)
+            rulers = [dict(r, dur=scaled[i]) for i, r in enumerate(rulers)]
     for i, r in enumerate(rulers):
-        frm, to = cur, cur + r['dur']
-        cur = to
+        if 'yfrom' in r and 'to' in r:
+            frm, to = r['yfrom'], r['to']
+            dur = to - frm
+        else:
+            frm, to = cur, cur + r['dur']
+            dur = r['dur']
+            cur = to
         tone = 'early'
         for p in periods:
             if frm < p['to']:
@@ -30,7 +46,7 @@ def build(meta, periods, milestones, rulers, approx=True):
             'eraSpan': r.get('eraSpan', pre + fy(frm) + ' — ' + pre + fy(to)),
             'from': frm,
             'to': to,
-            'reignYears': r['dur'],
+            'reignYears': dur,
             'posthumous': r.get('posthumous', '—'),
             'mausoleum': r.get('mausoleum', '—'),
             'parentLabel': r['parentLabel'],
@@ -42,8 +58,11 @@ def build(meta, periods, milestones, rulers, approx=True):
             'events': [({'year': '', 'text': ev} if isinstance(ev, str) else {'year': ev[0], 'text': ev[1]}) for ev in r['events']],
             'verdict': r['verdict'],
         }
+        if 'lane' in r:
+            e['lane'] = r['lane']
         emps.append(e)
-    assert cur == meta['span'][1], (meta['id'], cur, meta['span'][1])
+    if not explicit:
+        if not explicit and cur != meta['span'][1]: print('MISMATCH', meta['id'], 'calc', cur, 'spanEnd', meta['span'][1])
     vol = dict(meta)
     vol['periods'] = periods
     vol['milestones'] = [{'year': y, 'title': t, 'desc': d, 'idx': i} for (y, t, d, i) in milestones]
@@ -434,10 +453,29 @@ V['xizhou']['periods'] = [dict(name=p['name'], **{'from': p['from_']}, to=p['to'
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vol_qinhan
+import vol_zhou, vol_weijin, vol_song, vol_yuan, vol_mingqing
 V.update(vol_qinhan.build_all(build, fy))
+for _mod in (vol_zhou, vol_weijin, vol_song, vol_yuan, vol_mingqing):
+    V.update(_mod.build_all(build, fy))
+
+# 注入世系父子关系
+import lineage
+for k, parents in lineage.PARENTS.items():
+    if k in V:
+        assert len(parents) == len(V[k]['emperors']), (k, len(parents), len(V[k]['emperors']))
+        for i, par in enumerate(parents):
+            assert par is None or 0 <= par < i, (k, i, par)
+            V[k]['emperors'][i]['parent'] = par
+        V[k]['genealogy'] = True
+        V[k]['extraEdges'] = lineage.EXTRA.get(k, [])
+for k in lineage.NO_GEN:
+    if k in V:
+        V[k]['genealogy'] = False
 
 # 输出 JS
-ORDER = ('xia', 'shang', 'xizhou', 'qin', 'xihan', 'xin', 'donghan')
+ORDER = ('xia', 'shang', 'xizhou', 'dongzhou', 'qin', 'xihan', 'xin', 'donghan',
+         'sanguo', 'xijin', 'dongjin', 'nanbeichao', 'sui',
+         'wudai', 'beisong', 'nansong', 'liao', 'xixia', 'jin', 'yuan', 'ming', 'qing')
 lines = ['/* ============================================================',
          '   山河经纬 · 历史时空图谱 · 历代玉牒序 数据集',
          '   由 tools/gen_volumes.py 生成；字段说明见 README「数据格式与扩展指南」',

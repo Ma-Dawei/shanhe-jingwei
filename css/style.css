@@ -1462,3 +1462,12 @@ a.tool-btn { text-decoration: none; }
 @media (max-width: 720px) {
   .band-par { font-size: 9px; letter-spacing: 0; }
 }
+
+/* 并立政权多泳道国祚带 */
+.reign-track.has-lanes {
+  background-image:
+    repeating-linear-gradient(90deg, rgba(42,37,32,0.045) 0, rgba(42,37,32,0.045) 1px, transparent 1px, transparent 12.5%),
+    repeating-linear-gradient(180deg, transparent 0, transparent 31px, rgba(42,37,32,0.16) 31px, rgba(42,37,32,0.16) 32px);
+}
+.reign-track.has-lanes .reign-seg { padding: 2px 0; }
+.reign-track.has-lanes .reign-seg-label { font-size: 10px; letter-spacing: 0.08em; }

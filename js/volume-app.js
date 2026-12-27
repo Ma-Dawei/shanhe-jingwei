@@ -108,17 +108,30 @@
   /* ---------- 国祚带 / 事件针 / 年份轴 ---------- */
   function renderReignTrack() {
     const track = $('#reign-track');
+    const maxLane = Math.max.apply(null, EMPERORS.map((e) => e.lane || 0));
+    const laneCount = maxLane + 1;
+    const trackH = laneCount > 1 ? laneCount * 32 : 64;
+    const laneH = trackH / laneCount;
+    track.classList.toggle('has-lanes', laneCount > 1);
+    track.style.height = trackH + 'px';
+    const laneLabels = D.laneNames || [];
+    if (laneCount > 1 && laneLabels.length) {
+      const note = document.querySelector('.reign-section .label-note');
+      if (note) note.textContent = '并立诸国分道并列 · 自上而下：' + laneLabels.join(' / ') + ' · 宽窄依在位年数';
+    }
     track.innerHTML = RUNS.map((r, i) => {
       const emp = EMPERORS[r.idx];
+      const lane = emp.lane || 0;
       const left = pct(r.from);
       const rawWidth = pct(r.to) - pct(r.from);
       const thin = rawWidth < 1.25;
       const width = thin ? Math.max(rawWidth, 0.55) : rawWidth;
       const label = r.brief || (emp.era && emp.era !== '—' ? emp.era : emp.name);
       const title = emp.temple + ' ' + emp.name + ' · ' + emp.eraSpan + '（' + fmtY(r.from) + '—' + fmtY(r.to) + '）';
+      const topCss = laneCount > 1 ? 'top:' + (lane * laneH) + 'px;height:' + (laneH - 1) + 'px;bottom:auto;' : '';
       return '<div class="reign-seg tone-' + emp.tone + (thin ? ' is-thin' : '') + '"' +
         ' data-idx="' + r.idx + '" data-run="' + i + '"' +
-        ' style="left:' + left + '%;width:' + width + '%" title="' + title + '">' +
+        ' style="left:' + left + '%;width:' + width + '%;' + topCss + '" title="' + title + '">' +
         '<span class="reign-seg-label">' + label + '</span></div>';
     }).join('');
 

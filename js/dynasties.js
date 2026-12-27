@@ -40,7 +40,7 @@ window.DYNASTIES = (function () {
         { t: '约前2070', d: '禹崩，启继位，世袭之制立。' },
         { t: '约前1600', d: '商汤伐桀，战于鸣条，夏亡。' }
       ],
-      status: 'soon'
+      status: 'ready', volume: '卷二', href: 'volume.html?id=xia', chapter: '玉牒序'
     },
     {
       id: 'shang', name: '商', full: '殷商', period: 'ancient',
@@ -53,7 +53,7 @@ window.DYNASTIES = (function () {
         { t: '约前1300', d: '盘庚迁殷，商道复兴。' },
         { t: '前1046', d: '牧野之战，纣自焚于鹿台，商亡。' }
       ],
-      status: 'soon'
+      status: 'ready', volume: '卷三', href: 'volume.html?id=shang', chapter: '玉牒序'
     },
     {
       id: 'xizhou', name: '西周', full: '周', period: 'ancient',
@@ -67,7 +67,7 @@ window.DYNASTIES = (function () {
         { t: '前841', d: '国人暴动，共和行政，确切纪年自此始。' },
         { t: '前771', d: '犬戎入镐京，幽王被杀。' }
       ],
-      status: 'soon'
+      status: 'ready', volume: '卷四', href: 'volume.html?id=xizhou', chapter: '玉牒序'
     },
     {
       id: 'chunqiu', name: '春秋', full: '东周前期', period: 'ancient',

@@ -1514,3 +1514,95 @@ a.tool-btn { text-decoration: none; }
   .ov-tab { padding: 7px 12px 8px; font-size: 16px; }
   .ov-tab-sub { display: none; }
 }
+
+/* ============================================================
+   总览顶栏：玉牒序 · 卷目下拉
+   ============================================================ */
+.vol-menu { position: relative; }
+.vol-menu-toggle {
+  border: 1px solid var(--hairline-strong);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.42);
+  cursor: pointer;
+  font-family: inherit;
+}
+.vol-menu-toggle:hover,
+.vol-menu-toggle.is-open {
+  color: var(--vermilion);
+  border-color: rgba(181, 69, 47, 0.5);
+  background: rgba(181, 69, 47, 0.06);
+}
+.vol-caret {
+  display: inline-block;
+  font-size: 9px;
+  margin-left: 1px;
+  opacity: 0.72;
+  transition: transform 0.16s ease;
+}
+.vol-menu-toggle.is-open .vol-caret { transform: rotate(180deg); }
+
+.vol-menu-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 80;
+  width: 400px;
+  max-height: 68vh;
+  overflow-y: auto;
+  padding: 12px 14px 14px;
+  background: var(--paper-light);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 4px;
+  box-shadow: 0 14px 34px rgba(42, 37, 32, 0.18);
+}
+.vol-menu-panel[hidden] { display: none; }
+.vol-menu-head {
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--ink-muted);
+}
+.vol-menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 14px;
+}
+.vol-menu-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 2px;
+  text-decoration: none;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 14px;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.vol-menu-item:hover { background: rgba(181, 69, 47, 0.08); color: var(--vermilion); }
+.vol-menu-no {
+  flex: none;
+  min-width: 44px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+.vol-menu-item:hover .vol-menu-no { color: var(--vermilion); }
+.vol-menu-name { flex: 1; letter-spacing: 0.04em; }
+.vol-menu-lead {
+  flex: none;
+  font-size: 10px;
+  line-height: 1.5;
+  padding: 0 4px;
+  color: var(--vermilion);
+  border: 1px solid rgba(181, 69, 47, 0.4);
+  border-radius: 2px;
+}
+@media (max-width: 720px) {
+  .vol-menu-panel { width: min(86vw, 344px); max-height: 60vh; padding: 10px 10px 12px; }
+  .vol-menu-grid { gap: 2px 8px; }
+  .vol-menu-item { font-size: 13px; padding: 6px; gap: 6px; }
+  .vol-menu-no { min-width: 38px; font-size: 10px; }
+}

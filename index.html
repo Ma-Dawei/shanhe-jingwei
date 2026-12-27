@@ -26,7 +26,12 @@
       </div>
       <nav class="toolbar" aria-label="卷次">
         <a class="tool-btn is-active" href="index.html">总览</a>
-        <a class="tool-btn" href="tang.html"><span class="tool-glyph">唐</span> 卷一 · 玉牒序</a>
+        <div class="vol-menu" id="vol-menu">
+          <button class="tool-btn vol-menu-toggle" id="vol-menu-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="vol-menu-panel">
+            <span class="tool-glyph">序</span> 玉牒序 · 卷目<span class="vol-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="vol-menu-panel" id="vol-menu-panel" role="menu" aria-label="玉牒序各卷" hidden></div>
+        </div>
       </nav>
     </header>
 

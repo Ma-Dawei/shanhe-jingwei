@@ -40,7 +40,7 @@ window.DYNASTIES = (function () {
         { t: '约前2070', d: '禹崩，启继位，世袭之制立。' },
         { t: '约前1600', d: '商汤伐桀，战于鸣条，夏亡。' }
       ],
-      status: 'ready', volume: '卷二', href: 'volume.html?id=xia', chapter: '玉牒序', volume: '卷二', href: 'volume.html?id=xia', chapter: '玉牒序'
+      status: 'ready', volume: '卷二', href: 'volume.html?id=xia', chapter: '玉牒序'
     },
     {
       id: 'shang', name: '商', full: '殷商', period: 'ancient',
@@ -53,7 +53,7 @@ window.DYNASTIES = (function () {
         { t: '约前1300', d: '盘庚迁殷，商道复兴。' },
         { t: '前1046', d: '牧野之战，纣自焚于鹿台，商亡。' }
       ],
-      status: 'ready', volume: '卷三', href: 'volume.html?id=shang', chapter: '玉牒序', volume: '卷三', href: 'volume.html?id=shang', chapter: '玉牒序'
+      status: 'ready', volume: '卷三', href: 'volume.html?id=shang', chapter: '玉牒序'
     },
     {
       id: 'xizhou', name: '西周', full: '周', period: 'ancient',
@@ -67,7 +67,7 @@ window.DYNASTIES = (function () {
         { t: '前841', d: '国人暴动，共和行政，确切纪年自此始。' },
         { t: '前771', d: '犬戎入镐京，幽王被杀。' }
       ],
-      status: 'ready', volume: '卷四', href: 'volume.html?id=xizhou', chapter: '玉牒序', volume: '卷四', href: 'volume.html?id=xizhou', chapter: '玉牒序'
+      status: 'ready', volume: '卷四', href: 'volume.html?id=xizhou', chapter: '玉牒序'
     },
     {
       id: 'chunqiu', name: '春秋', full: '东周前期', period: 'ancient',
@@ -111,7 +111,7 @@ window.DYNASTIES = (function () {
         { t: '前209', d: '陈胜吴广揭竿大泽乡。' },
         { t: '前207', d: '子婴降刘邦，秦亡。' }
       ],
-      status: 'ready', volume: '卷六', href: 'volume.html?id=qin', chapter: '玉牒序', volume: '卷五', href: 'volume.html?id=qin', chapter: '玉牒序'
+      status: 'ready', volume: '卷六', href: 'volume.html?id=qin', chapter: '玉牒序'
     },
     {
       id: 'xihan', name: '西汉', full: '大汉', period: 'qinhan',
@@ -125,7 +125,7 @@ window.DYNASTIES = (function () {
         { t: '前138', d: '张骞出使西域，丝路遂通。' },
         { t: '公元8', d: '王莽受禅，西汉亡。' }
       ],
-      status: 'ready', volume: '卷七', href: 'volume.html?id=xihan', chapter: '玉牒序', volume: '卷六', href: 'volume.html?id=xihan', chapter: '玉牒序'
+      status: 'ready', volume: '卷七', href: 'volume.html?id=xihan', chapter: '玉牒序'
     },
     {
       id: 'xin', name: '新', full: '新莽', period: 'qinhan',
@@ -138,7 +138,7 @@ window.DYNASTIES = (function () {
         { t: '公元9', d: '王莽称帝，国号新。' },
         { t: '公元23', d: '昆阳之战，莽军大溃，王莽败死。' }
       ],
-      status: 'ready', volume: '卷八', href: 'volume.html?id=xin', chapter: '玉牒序', volume: '卷七', href: 'volume.html?id=xin', chapter: '玉牒序'
+      status: 'ready', volume: '卷八', href: 'volume.html?id=xin', chapter: '玉牒序'
     },
     {
       id: 'donghan', name: '东汉', full: '后汉', period: 'qinhan',
@@ -152,7 +152,7 @@ window.DYNASTIES = (function () {
         { t: '公元184', d: '黄巾起义，州郡蜂起。' },
         { t: '公元220', d: '曹丕代汉，东汉亡。' }
       ],
-      status: 'ready', volume: '卷九', href: 'volume.html?id=donghan', chapter: '玉牒序', volume: '卷八', href: 'volume.html?id=donghan', chapter: '玉牒序'
+      status: 'ready', volume: '卷九', href: 'volume.html?id=donghan', chapter: '玉牒序'
     },
 
     /* ---------- 魏晋南北朝 ---------- */

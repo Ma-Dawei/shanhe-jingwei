@@ -30,11 +30,12 @@
   /* ---------- 卷首 ---------- */
   function renderIntro() {
     $('#ov-intro').textContent = META.intro;
-    const ready = LIST.filter((d) => d.status === 'ready').length;
+    const readyVols = {};
+    LIST.filter((d) => d.status === 'ready' && d.href).forEach((d) => { readyVols[d.href] = 1; });
     $('#ov-stats').innerHTML = [
       { n: LIST.length, u: '朝', label: '王朝与并立政权' },
       { n: '四千', u: '余年', label: '自夏至清' },
-      { n: ready, u: '卷', label: '已开卷 · 大唐玉牒序' }
+      { n: Object.keys(readyVols).length, u: '卷', label: '已开卷 · 历代玉牒序' }
     ].map((s) => (
       '<div class="ov-stat"><b>' + s.n + '</b><i>' + s.u + '</i>' +
       '<span>' + s.label + '</span></div>'
@@ -349,11 +350,66 @@
     });
   }
 
+  /* ---------- 顶栏「玉牒序 · 卷目」下拉 ---------- */
+  const CN_NUM = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十',
+    '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
+    '二十一', '二十二', '二十三', '二十四'];
+  function buildVolMenu() {
+    const panel = $('#vol-menu-panel');
+    const toggle = $('#vol-menu-toggle');
+    if (!panel || !toggle) return;
+
+    // 按卷去重（春秋、战国同属东周卷），依卷号先后排列
+    const byHref = {};
+    const vols = [];
+    LIST.filter((d) => d.status === 'ready' && d.href).forEach((d) => {
+      if (byHref[d.href]) { byHref[d.href].alias.push(d.name); return; }
+      const item = { vol: d.volume, name: d.name, alias: [], href: d.href, lead: d.id === 'tang' };
+      byHref[d.href] = item;
+      vols.push(item);
+    });
+    vols.forEach((v) => { if (v.alias.length) v.name += v.alias.join(''); });
+    const volNo = (v) => CN_NUM.indexOf(String(v.vol || '').replace('卷', ''));
+    vols.sort((a, b) => volNo(a) - volNo(b));
+
+    panel.innerHTML = '<div class="vol-menu-head">玉牒序 · 共 ' + vols.length + ' 卷</div>'
+      + '<div class="vol-menu-grid">'
+      + vols.map((v) =>
+        '<a class="vol-menu-item" role="menuitem" href="' + v.href + '">'
+        + '<span class="vol-menu-no">' + esc(v.vol) + '</span>'
+        + '<span class="vol-menu-name">' + esc(v.name) + '</span>'
+        + (v.lead ? '<span class="vol-menu-lead">卷首</span>' : '')
+        + '</a>').join('')
+      + '</div>';
+
+    const close = () => {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.classList.remove('is-open');
+    };
+    const open = () => {
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.classList.add('is-open');
+    };
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (panel.hidden) open(); else close();
+    });
+    document.addEventListener('click', (e) => {
+      if (!panel.hidden && !e.target.closest('#vol-menu')) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !panel.hidden) { close(); toggle.focus(); }
+    });
+  }
+
   renderIntro();
   renderBand();
   renderLineage();
   renderCards();
   bind();
+  buildVolMenu();
   const fromHash = (location.hash || '').replace('#', '');
   select(byId[fromHash] ? fromHash : 'tang');
 })();
